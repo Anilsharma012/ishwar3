@@ -72,6 +72,8 @@ import PendingPropertiesApproval from "../components/admin/PendingPropertiesAppr
 import OtherServicesManagement from "../components/admin/OtherServicesManagement";
 import SupportInbox from "../components/admin/SupportInbox";
 import AdvertisementSubmissionsManagement from "../components/admin/AdvertisementSubmissionsManagement";
+import AdminBlogManagement from "../components/admin/AdminBlogManagement";
+import FreeAdLimitSettings from "../components/admin/FreeAdLimitSettings";
 import {
   Table,
   TableBody,
@@ -1191,7 +1193,7 @@ export default function Admin() {
         case "staff-management":
           return <StaffManagement />;
         case "blog-management":
-          return <FAQManagement />;
+          return <AdminBlogManagement />;
         case "blogs":
           return <FAQManagement />;
         case "faq":
