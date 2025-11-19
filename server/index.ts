@@ -364,6 +364,7 @@ import {
   createSellerBlogPost,
   updateSellerBlogPost,
   deleteSellerBlogPost,
+  uploadBlogImage,
 } from "./routes/blog";
 
 // Free Ad Limit routes
@@ -655,7 +656,7 @@ export function createServer() {
           return callback(null, true);
         }
 
-        console.log("��� CORS blocked:", origin);
+        console.log("❌ CORS blocked:", origin);
         return callback(
           new Error(`CORS policy violation: Origin ${origin} not allowed`),
         );
