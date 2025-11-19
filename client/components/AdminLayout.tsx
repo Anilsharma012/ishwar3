@@ -223,6 +223,7 @@ const menuItems: MenuItem[] = [
       { id: "testing", label: "System Testing", icon: Activity },
       { id: "test-seller-notifications", label: "Test Seller Notifications", icon: Bell },
       { id: "login-test", label: "Login Test Suite", icon: Users },
+      { id: "free-ad-limit-settings", label: "Free Ad Limit Settings", icon: Settings },
       { id: "settings", label: "Settings", icon: Settings },
       { id: "system-update", label: "System Update", icon: RefreshCw },
       { id: "auth-debug", label: "Auth Debug", icon: Shield },
