@@ -655,7 +655,7 @@ export function createServer() {
           return callback(null, true);
         }
 
-        console.log("❌ CORS blocked:", origin);
+        console.log("��� CORS blocked:", origin);
         return callback(
           new Error(`CORS policy violation: Origin ${origin} not allowed`),
         );
@@ -1979,6 +1979,12 @@ export function createServer() {
     requireAdmin,
     deleteBlogPost,
   );
+
+  // Free Ad Limit routes
+  app.get("/api/admin/settings/free-ad-limit", authenticateToken, requireAdmin, getFreeAdSettings);
+  app.put("/api/admin/settings/free-ad-limit", authenticateToken, requireAdmin, updateFreeAdSettings);
+  app.get("/api/user/free-ad-limit", authenticateToken, checkUserFreeAdLimit);
+  app.post("/api/user/record-free-ad", authenticateToken, recordFreeAdPost);
 
   // Reports routes
   app.get("/api/reports/reasons", getPublicReportReasons);
