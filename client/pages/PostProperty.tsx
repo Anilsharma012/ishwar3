@@ -25,6 +25,7 @@ import {
 import { ROHTAK_AREAS } from "@shared/types";
 import { getRohtakLandmarks } from "../data/rohtakLocations";
 import { api } from "../lib/api";
+import FreeAdLimitStatus from "../components/FreeAdLimitStatus";
 
 /* ------------------------------
    Config
