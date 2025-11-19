@@ -1109,6 +1109,9 @@ export default function PostProperty() {
           </h2>
         </div>
 
+        {/* Free Ad Limit Status */}
+        <FreeAdLimitStatus />
+
         {/* Step Content */}
         <div className="bg-white rounded-lg p-6 shadow-sm">
           {/* Step 1: Property Details */}
