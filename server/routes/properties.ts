@@ -10,7 +10,7 @@ import fs from "fs";
 import {
   sendPropertyConfirmationEmail,
   sendPropertyApprovalEmail,
-  sendEmail
+  sendEmail,
 } from "../utils/mailer";
 
 /* =========================================================================
@@ -478,17 +478,26 @@ export const createProperty: RequestHandler = async (req, res) => {
       packageId: propertyData.packageId || null,
     });
 
-    // Free post limit enforcement
-    const FREE_POST_LIMIT = process.env.FREE_POST_LIMIT
-      ? Number(process.env.FREE_POST_LIMIT)
-      : 5;
-    const FREE_POST_PERIOD_DAYS = process.env.FREE_POST_PERIOD_DAYS
-      ? Number(process.env.FREE_POST_PERIOD_DAYS)
-      : 30;
+    // Free post limit enforcement - get settings from database
+    let freeAdSettings: any = await db
+      .collection("free_ad_settings")
+      .findOne({ _id: "default" });
 
-    if (!propertyData.packageId) {
+    if (!freeAdSettings) {
+      freeAdSettings = {
+        maxFreeAdsPerMonth: process.env.FREE_POST_LIMIT
+          ? Number(process.env.FREE_POST_LIMIT)
+          : 5,
+        numberOfDays: process.env.FREE_POST_PERIOD_DAYS
+          ? Number(process.env.FREE_POST_PERIOD_DAYS)
+          : 30,
+        isActive: true,
+      };
+    }
+
+    if (freeAdSettings.isActive && !propertyData.packageId) {
       const periodStart = new Date(
-        Date.now() - FREE_POST_PERIOD_DAYS * 24 * 60 * 60 * 1000,
+        Date.now() - freeAdSettings.numberOfDays * 24 * 60 * 60 * 1000,
       );
       const userIdStr = String(userId);
       const freePostsCount = await db.collection("properties").countDocuments({
@@ -501,10 +510,16 @@ export const createProperty: RequestHandler = async (req, res) => {
         ],
       });
 
-      if (freePostsCount >= FREE_POST_LIMIT) {
+      if (freePostsCount >= freeAdSettings.maxFreeAdsPerMonth) {
         return res.status(403).json({
           success: false,
-          error: `Free listing limit reached: ${FREE_POST_LIMIT} free posts allowed per ${FREE_POST_PERIOD_DAYS} days.`,
+          error: `Free listing limit reached: You can post ${freeAdSettings.maxFreeAdsPerMonth} free ads every ${freeAdSettings.numberOfDays} days. Please upgrade to a paid package to post more.`,
+          limitReached: true,
+          freeAdLimit: {
+            max: freeAdSettings.maxFreeAdsPerMonth,
+            days: freeAdSettings.numberOfDays,
+            used: freePostsCount,
+          },
         });
       }
     }
@@ -611,10 +626,15 @@ export const createProperty: RequestHandler = async (req, res) => {
           adminEmail,
           `New Property Submitted: ${propertyData.title}`,
           adminEmailHTML,
-          textSummary
+          textSummary,
         );
 
-        console.log("📧 Admin notified for new property:", propertyId, "→", adminEmail);
+        console.log(
+          "📧 Admin notified for new property:",
+          propertyId,
+          "→",
+          adminEmail,
+        );
       } catch (err) {
         console.warn(
           "Admin notification email (new property) failed:",
@@ -637,7 +657,6 @@ export const createProperty: RequestHandler = async (req, res) => {
       .json({ success: false, error: "Failed to create property" });
   }
 };
-
 
 /* =========================================================================
    PUBLIC: Featured
@@ -841,7 +860,10 @@ export const updatePropertyApproval: RequestHandler = async (req, res) => {
     const db = getDatabase();
 
     // accept both :propertyId and :id (safe for your existing routes)
-    const { propertyId, id } = req.params as { propertyId?: string; id?: string };
+    const { propertyId, id } = req.params as {
+      propertyId?: string;
+      id?: string;
+    };
     const paramId = (propertyId || id || "").trim();
 
     const { approvalStatus, adminComments, rejectionReason } = req.body as {
@@ -918,14 +940,14 @@ export const updatePropertyApproval: RequestHandler = async (req, res) => {
 
       if (owner?.email) {
         await sendPropertyApprovalEmail(
-          owner.email,                              // to
-          owner.name || "User",                     // name
-          property.title || "Your Property",        // property title
-          String(property._id),                     // property id
-          approvalStatus === "approved",            // isApproved boolean
+          owner.email, // to
+          owner.name || "User", // name
+          property.title || "Your Property", // property title
+          String(property._id), // property id
+          approvalStatus === "approved", // isApproved boolean
           approvalStatus === "rejected"
-            ? (rejectionReason || updateData.rejectionReason || undefined)
-            : undefined
+            ? rejectionReason || updateData.rejectionReason || undefined
+            : undefined,
         );
       }
     } catch (e) {

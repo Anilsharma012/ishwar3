@@ -624,6 +624,14 @@ export default function DynamicFooter() {
                   </li>
                   <li>
                     <Link
+                      to="/blogs"
+                      className="text-red-200 hover:text-white transition-colors duration-200 text-sm"
+                    >
+                      Blog
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       to="/contact-us"
                       className="text-red-200 hover:text-white transition-colors duration-200 text-sm"
                     >

@@ -364,7 +364,16 @@ import {
   createSellerBlogPost,
   updateSellerBlogPost,
   deleteSellerBlogPost,
+  uploadBlogImage,
 } from "./routes/blog";
+
+// Free Ad Limit routes
+import {
+  getSettings as getFreeAdSettings,
+  updateSettings as updateFreeAdSettings,
+  checkUserFreeAdLimit,
+  recordFreeAdPost,
+} from "./routes/free-ad-limit";
 
 // Reports routes
 import {
@@ -1971,6 +1980,22 @@ export function createServer() {
     requireAdmin,
     deleteBlogPost,
   );
+
+  // Free Ad Limit routes
+  app.get(
+    "/api/admin/settings/free-ad-limit",
+    authenticateToken,
+    requireAdmin,
+    getFreeAdSettings,
+  );
+  app.put(
+    "/api/admin/settings/free-ad-limit",
+    authenticateToken,
+    requireAdmin,
+    updateFreeAdSettings,
+  );
+  app.get("/api/user/free-ad-limit", authenticateToken, checkUserFreeAdLimit);
+  app.post("/api/user/record-free-ad", authenticateToken, recordFreeAdPost);
 
   // Reports routes
   app.get("/api/reports/reasons", getPublicReportReasons);

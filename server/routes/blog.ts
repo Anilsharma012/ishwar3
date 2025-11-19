@@ -2,6 +2,7 @@ import { RequestHandler } from "express";
 import { getDatabase } from "../db/mongodb";
 import { ApiResponse } from "@shared/types";
 import { ObjectId } from "mongodb";
+import { RequestHandler } from "express";
 
 export interface BlogPost {
   _id?: string;
@@ -511,6 +512,37 @@ export const deleteBlogPost: RequestHandler = async (req, res) => {
     res.status(500).json({
       success: false,
       error: "Failed to delete blog post",
+    });
+  }
+};
+
+// Upload blog featured image
+export const uploadBlogImage: RequestHandler = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        error: "No file provided",
+      });
+    }
+
+    const file = req.file;
+    // Convert image to base64 data URL
+    const base64Image = file.buffer.toString("base64");
+    const mimeType = file.mimetype || "image/jpeg";
+    const dataUrl = `data:${mimeType};base64,${base64Image}`;
+
+    const response: ApiResponse<{ url: string }> = {
+      success: true,
+      data: { url: dataUrl },
+    };
+
+    res.json(response);
+  } catch (error) {
+    console.error("Error uploading blog image:", error);
+    res.status(500).json({
+      success: false,
+      error: "Failed to upload image",
     });
   }
 };

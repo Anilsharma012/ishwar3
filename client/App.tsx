@@ -94,6 +94,8 @@ import AdminSubcategoriesPage from "./pages/AdminSubcategoriesPage";
 import Checkout from "./pages/Checkout";
 import PaymentStatus from "./pages/PaymentStatus";
 import PackagesPage from "./pages/Packages";
+import Blogs from "./pages/Blogs";
+import BlogDetail from "./pages/BlogDetail";
 
 // PWA install UI ko hata diya (hum APK route use kar rahe)
 // import PWAInstallButton from "./components/PWAInstallButton";
@@ -306,8 +308,9 @@ function App() {
                   <Route path="/wishlist" element={<Wishlist />} />
 
                   <Route path="/account/my-ads" element={<MyProperties />} />
+                  <Route path="/blogs" element={<Blogs />} />
                   <Route path="/blog" element={<Blog />} />
-                  <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/blog/:slug" element={<BlogDetail />} />
                   <Route path="/maps" element={<Maps />} />
                   <Route path="/new-projects" element={<NewProjects />} />
                   <Route path="/recent-views" element={<RecentViews />} />
