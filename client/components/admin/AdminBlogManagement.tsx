@@ -61,14 +61,12 @@ export default function AdminBlogManagement() {
         params.append("status", selectedStatus);
       }
 
-      const response = await api(`/admin/blog?${params.toString()}`, {
-        method: "GET",
-      });
+      const response = await api.get(`/admin/blog?${params.toString()}`);
 
-      if (response.ok && response.data?.success) {
-        setPosts(response.data.data.posts || []);
-        setCategories(response.data.data.categories || []);
-        setPagination(response.data.data.pagination);
+      if (response.success) {
+        setPosts(response.data.posts || []);
+        setCategories(response.data.categories || []);
+        setPagination(response.data.pagination);
       }
     } catch (error) {
       console.error("Error fetching blog posts:", error);
@@ -83,8 +81,8 @@ export default function AdminBlogManagement() {
     }
 
     try {
-      const response = await api(`/admin/blog/${postId}`, { method: "DELETE" });
-      if (response.ok) {
+      const response = await api.delete(`/admin/blog/${postId}`);
+      if (response.success) {
         setPosts(posts.filter((p) => p._id !== postId));
       }
     } catch (error) {
