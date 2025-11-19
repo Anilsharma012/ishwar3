@@ -1202,6 +1202,8 @@ export default function Admin() {
           return <FAQManagement />;
         case "web-queries":
           return <TestimonialManagement />;
+        case "free-ad-limit-settings":
+          return <FreeAdLimitSettings />;
         case "settings":
           return <AdminSettings />;
         case "testing":
