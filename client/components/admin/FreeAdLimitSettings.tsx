@@ -26,12 +26,10 @@ export default function FreeAdLimitSettings() {
   const fetchSettings = async () => {
     setLoading(true);
     try {
-      const response = await api("/admin/settings/free-ad-limit", {
-        method: "GET",
-      });
+      const response = await api.get("/admin/settings/free-ad-limit");
 
-      if (response.ok && response.data?.success) {
-        setSettings(response.data.data);
+      if (response.success) {
+        setSettings(response.data);
       }
     } catch (error) {
       console.error("Error fetching settings:", error);
@@ -44,12 +42,9 @@ export default function FreeAdLimitSettings() {
     setSaving(true);
     setMessage("");
     try {
-      const response = await api("/admin/settings/free-ad-limit", {
-        method: "PUT",
-        body: JSON.stringify(settings),
-      });
+      const response = await api.put("/admin/settings/free-ad-limit", settings);
 
-      if (response.ok) {
+      if (response.success) {
         setMessage("Settings saved successfully!");
         setTimeout(() => setMessage(""), 3000);
       } else {
