@@ -69,7 +69,9 @@ export default function FreeAdLimitSettings() {
   return (
     <div className="max-w-2xl">
       <div className="bg-white rounded-lg p-6 border border-gray-200">
-        <h1 className="text-3xl font-bold mb-6">Free Ad Post Limiter Settings</h1>
+        <h1 className="text-3xl font-bold mb-6">
+          Free Ad Post Limiter Settings
+        </h1>
 
         {message && (
           <div
@@ -138,9 +140,7 @@ export default function FreeAdLimitSettings() {
                 }
                 className="h-4 w-4 rounded border-gray-300"
               />
-              <span className="font-semibold">
-                Enable Free Ad Limit System
-              </span>
+              <span className="font-semibold">Enable Free Ad Limit System</span>
             </label>
             <p className="text-sm text-gray-600 mt-2">
               Turn on/off the free ad posting limit for all users
@@ -152,8 +152,8 @@ export default function FreeAdLimitSettings() {
               Current Configuration
             </h3>
             <p className="text-sm text-blue-800">
-              Users can post <strong>{settings.maxFreeAdsPerMonth}</strong> free ads every{" "}
-              <strong>{settings.numberOfDays}</strong> days
+              Users can post <strong>{settings.maxFreeAdsPerMonth}</strong> free
+              ads every <strong>{settings.numberOfDays}</strong> days
               {settings.isActive
                 ? " (System is ACTIVE)"
                 : " (System is INACTIVE)"}
@@ -161,11 +161,7 @@ export default function FreeAdLimitSettings() {
           </div>
 
           <div className="flex gap-3 pt-4">
-            <Button
-              onClick={handleSave}
-              disabled={saving}
-              className="gap-2"
-            >
+            <Button onClick={handleSave} disabled={saving} className="gap-2">
               {saving ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />

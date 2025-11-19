@@ -49,11 +49,13 @@ export default function BlogDetail() {
         setPost(data.data);
         // Update page title and meta tags for SEO
         document.title = data.data.seo?.title || data.data.title;
-        const metaDescription = document.querySelector('meta[name="description"]');
+        const metaDescription = document.querySelector(
+          'meta[name="description"]',
+        );
         if (metaDescription) {
           metaDescription.setAttribute(
             "content",
-            data.data.seo?.description || data.data.excerpt
+            data.data.seo?.description || data.data.excerpt,
           );
         }
       } else {
@@ -162,9 +164,7 @@ export default function BlogDetail() {
           {/* Tags */}
           {post.tags.length > 0 && (
             <div className="bg-white rounded-lg p-6 mb-8">
-              <h3 className="text-sm font-semibold text-gray-700 mb-4">
-                TAGS
-              </h3>
+              <h3 className="text-sm font-semibold text-gray-700 mb-4">TAGS</h3>
               <div className="flex flex-wrap gap-2">
                 {post.tags.map((tag) => (
                   <span
@@ -186,10 +186,7 @@ export default function BlogDetail() {
             <p className="text-gray-700 mb-4">
               Browse our latest listings and find your perfect property today.
             </p>
-            <Button
-              onClick={() => navigate("/")}
-              className="gap-2"
-            >
+            <Button onClick={() => navigate("/")} className="gap-2">
               View Properties
             </Button>
           </div>

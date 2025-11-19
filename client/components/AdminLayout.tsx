@@ -70,9 +70,23 @@ const menuItems: MenuItem[] = [
       { id: "deleted-ads", label: "Deleted Ads", icon: Trash2 },
       { id: "categories", label: "Categories", icon: Layers },
       { id: "custom-fields", label: "Custom Fields", icon: Settings },
-      { id: "ad-management", label: "Advertisement Management", icon: Megaphone },
-      { id: "pending-approval", label: "Pending Approvals", icon: AlertTriangle, badge: "" },
-      { id: "premium-approvals", label: "Premium Listing Approvals", icon: Crown, badge: "" },
+      {
+        id: "ad-management",
+        label: "Advertisement Management",
+        icon: Megaphone,
+      },
+      {
+        id: "pending-approval",
+        label: "Pending Approvals",
+        icon: AlertTriangle,
+        badge: "",
+      },
+      {
+        id: "premium-approvals",
+        label: "Premium Listing Approvals",
+        icon: Crown,
+        badge: "",
+      },
       { id: "ad-tips", label: "Advertisement Tips", icon: HelpCircle },
     ],
   },
@@ -83,8 +97,16 @@ const menuItems: MenuItem[] = [
     icon: Package,
     children: [
       { id: "package-management", label: "Package Management", icon: Package },
-      { id: "listing-package", label: "Advertisement Listing Package", icon: List },
-      { id: "feature-package", label: "Feature Advertisement Package", icon: Star },
+      {
+        id: "listing-package",
+        label: "Advertisement Listing Package",
+        icon: List,
+      },
+      {
+        id: "feature-package",
+        label: "Feature Advertisement Package",
+        icon: Star,
+      },
     ],
   },
 
@@ -94,7 +116,12 @@ const menuItems: MenuItem[] = [
     icon: CreditCard,
     children: [
       { id: "transactions", label: "Payment Transactions", icon: CreditCard },
-      { id: "manual-payment-approval", label: "Manual Payment Approval", icon: Shield, badge: "" },
+      {
+        id: "manual-payment-approval",
+        label: "Manual Payment Approval",
+        icon: Shield,
+        badge: "",
+      },
       { id: "bank-transfer", label: "Bank Transfer", icon: CreditCard },
     ],
   },
@@ -116,7 +143,12 @@ const menuItems: MenuItem[] = [
     children: [
       { id: "seller-management", label: "Seller Management", icon: Users },
       { id: "verification-fields", label: "Verification Fields", icon: Shield },
-      { id: "seller-verification", label: "Seller Verification", icon: UserCheck, badge: "" },
+      {
+        id: "seller-verification",
+        label: "Seller Verification",
+        icon: UserCheck,
+        badge: "",
+      },
       { id: "seller-review", label: "Seller Review", icon: Star },
       { id: "seller-review-report", label: "Seller Review Report", icon: Flag },
     ],
@@ -128,7 +160,11 @@ const menuItems: MenuItem[] = [
     icon: Wrench,
     children: [
       { id: "service-categories", label: "Service Categories", icon: Layers },
-      { id: "service-subcategories", label: "Service Subcategories", icon: List },
+      {
+        id: "service-subcategories",
+        label: "Service Subcategories",
+        icon: List,
+      },
       { id: "service-listings", label: "Service Listings", icon: MapPin },
       { id: "bulk-import", label: "Bulk Import", icon: Plus },
     ],
@@ -139,8 +175,17 @@ const menuItems: MenuItem[] = [
     label: "Support & Communication",
     icon: MessageSquare,
     children: [
-      { id: "support-inbox", label: "Support Inbox", icon: MessageSquare, badge: "" },
-      { id: "conversation-analytics", label: "Conversation Analytics", icon: BarChart3 },
+      {
+        id: "support-inbox",
+        label: "Support Inbox",
+        icon: MessageSquare,
+        badge: "",
+      },
+      {
+        id: "conversation-analytics",
+        label: "Conversation Analytics",
+        icon: BarChart3,
+      },
     ],
   },
 
@@ -186,7 +231,11 @@ const menuItems: MenuItem[] = [
     children: [
       { id: "send-notification", label: "Send Notification", icon: Send },
       { id: "customers", label: "Customers", icon: Users },
-      { id: "advertisement-submissions", label: "Advertisement Submissions", icon: Megaphone },
+      {
+        id: "advertisement-submissions",
+        label: "Advertisement Submissions",
+        icon: Megaphone,
+      },
     ],
   },
 
@@ -210,7 +259,12 @@ const menuItems: MenuItem[] = [
       { id: "footer-management", label: "Footer Settings", icon: Globe },
       { id: "blog-management", label: "Blog Management", icon: FileText },
       { id: "faq", label: "FAQ Management", icon: HelpCircle },
-      { id: "web-queries", label: "Web User Queries", icon: MessageSquare, badge: "" },
+      {
+        id: "web-queries",
+        label: "Web User Queries",
+        icon: MessageSquare,
+        badge: "",
+      },
     ],
   },
 
@@ -221,9 +275,17 @@ const menuItems: MenuItem[] = [
     children: [
       { id: "system-status", label: "System Status", icon: Activity },
       { id: "testing", label: "System Testing", icon: Activity },
-      { id: "test-seller-notifications", label: "Test Seller Notifications", icon: Bell },
+      {
+        id: "test-seller-notifications",
+        label: "Test Seller Notifications",
+        icon: Bell,
+      },
       { id: "login-test", label: "Login Test Suite", icon: Users },
-      { id: "free-ad-limit-settings", label: "Free Ad Limit Settings", icon: Settings },
+      {
+        id: "free-ad-limit-settings",
+        label: "Free Ad Limit Settings",
+        icon: Settings,
+      },
       { id: "settings", label: "Settings", icon: Settings },
       { id: "system-update", label: "System Update", icon: RefreshCw },
       { id: "auth-debug", label: "Auth Debug", icon: Shield },
@@ -252,7 +314,9 @@ export default function AdminLayout({
   const { user, logout } = useAuth();
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [expandedSections, setExpandedSections] = useState<string[]>(["dashboard"]);
+  const [expandedSections, setExpandedSections] = useState<string[]>([
+    "dashboard",
+  ]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [counts, setCounts] = useState<AdminCounts>({
@@ -312,7 +376,9 @@ export default function AdminLayout({
 
   const toggleSection = (sectionId: string) => {
     setExpandedSections((prev) =>
-      prev.includes(sectionId) ? prev.filter((id) => id !== sectionId) : [...prev, sectionId],
+      prev.includes(sectionId)
+        ? prev.filter((id) => id !== sectionId)
+        : [...prev, sectionId],
     );
   };
 
@@ -323,42 +389,44 @@ export default function AdminLayout({
 
   // ---- dynamic child badges
   const dynamicBadgeFor = useMemo(
-    () => (id: string): number | undefined => {
-      switch (id) {
-        case "pending-approval":
-          return counts.pendingCount;
-        case "premium-approvals":
-          return counts.resubmittedCount;
-        case "manual-payment-approval":
-          return counts.bankTransfersPending;
-        case "user-reports":
-          return counts.reportsPending;
-        case "web-queries":
-        case "support-inbox":
-          return counts.enquiriesPending;
-        default:
-          return undefined;
-      }
-    },
+    () =>
+      (id: string): number | undefined => {
+        switch (id) {
+          case "pending-approval":
+            return counts.pendingCount;
+          case "premium-approvals":
+            return counts.resubmittedCount;
+          case "manual-payment-approval":
+            return counts.bankTransfersPending;
+          case "user-reports":
+            return counts.reportsPending;
+          case "web-queries":
+          case "support-inbox":
+            return counts.enquiriesPending;
+          default:
+            return undefined;
+        }
+      },
     [counts],
   );
 
   // ---- NEW: aggregated parent badges
   const parentBadgeFor = useMemo(
-    () => (parentId: string): number | undefined => {
-      switch (parentId) {
-        case "advertisements":
-          return (counts.pendingCount || 0) + (counts.resubmittedCount || 0);
-        case "payments":
-          return counts.bankTransfersPending || 0;
-        case "support":
-          return counts.enquiriesPending || 0;
-        case "reports":
-          return counts.reportsPending || 0;
-        default:
-          return undefined;
-      }
-    },
+    () =>
+      (parentId: string): number | undefined => {
+        switch (parentId) {
+          case "advertisements":
+            return (counts.pendingCount || 0) + (counts.resubmittedCount || 0);
+          case "payments":
+            return counts.bankTransfersPending || 0;
+          case "support":
+            return counts.enquiriesPending || 0;
+          case "reports":
+            return counts.reportsPending || 0;
+          default:
+            return undefined;
+        }
+      },
     [counts],
   );
 
@@ -367,13 +435,14 @@ export default function AdminLayout({
     const isExpanded = expandedSections.includes(item.id);
     const isActive = activeSection === item.id;
 
-    const isRouteLink = level > 0 && (item.id === "categories" || item.id === "countries");
+    const isRouteLink =
+      level > 0 && (item.id === "categories" || item.id === "countries");
     const href =
       item.id === "categories"
         ? "/admin/ads/categories"
         : item.id === "countries"
-        ? "/admin/locations/countries"
-        : undefined;
+          ? "/admin/locations/countries"
+          : undefined;
 
     // child badge
     const numBadge = dynamicBadgeFor(item.id);
@@ -393,10 +462,14 @@ export default function AdminLayout({
             </Badge>
           )}
           {!showNumberBadge && textBadge && (
-            <Badge variant="destructive" className="h-5 px-1.5 text-xs">{textBadge}</Badge>
+            <Badge variant="destructive" className="h-5 px-1.5 text-xs">
+              {textBadge}
+            </Badge>
           )}
           {hasChildren && (
-            <ChevronRight className={`h-4 w-4 transition-transform ${isExpanded ? "rotate-90" : ""}`} />
+            <ChevronRight
+              className={`h-4 w-4 transition-transform ${isExpanded ? "rotate-90" : ""}`}
+            />
           )}
         </div>
       ) : null;
@@ -434,7 +507,9 @@ export default function AdminLayout({
               "w-full flex items-center justify-between px-3 py-2 text-left rounded-lg transition-colors",
               level === 0 ? "font-medium" : "text-sm font-normal",
               level > 0 && "ml-4",
-              isActive ? "bg-[#C70000] text-white" : "text-gray-700 hover:bg-gray-100",
+              isActive
+                ? "bg-[#C70000] text-white"
+                : "text-gray-700 hover:bg-gray-100",
               sidebarCollapsed && level === 0 && "justify-center px-2",
             )}
             aria-label={item.label}
@@ -455,7 +530,9 @@ export default function AdminLayout({
               "w-full flex items-center justify-between px-3 py-2 text-left rounded-lg transition-colors",
               level === 0 ? "font-medium" : "text-sm font-normal",
               level > 0 && "ml-4",
-              isActive ? "bg-[#C70000] text-white" : "text-gray-700 hover:bg-gray-100",
+              isActive
+                ? "bg-[#C70000] text-white"
+                : "text-gray-700 hover:bg-gray-100",
               sidebarCollapsed && level === 0 && "justify-center px-2",
             )}
             aria-label={item.label}
@@ -465,7 +542,9 @@ export default function AdminLayout({
         )}
 
         {hasChildren && isExpanded && !sidebarCollapsed && (
-          <div className="mt-1 space-y-1">{item.children?.map((child) => renderMenuItem(child, level + 1))}</div>
+          <div className="mt-1 space-y-1">
+            {item.children?.map((child) => renderMenuItem(child, level + 1))}
+          </div>
         )}
       </div>
     );
@@ -486,7 +565,9 @@ export default function AdminLayout({
         className={cn(
           "fixed inset-y-0 left-0 z-50 bg-white border-r border-gray-200 transition-all duration-300 lg:relative lg:translate-x-0",
           sidebarCollapsed ? "w-16" : "w-64",
-          mobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
+          mobileMenuOpen
+            ? "translate-x-0"
+            : "-translate-x-full lg:translate-x-0",
         )}
       >
         {/* Sidebar Header */}
@@ -506,10 +587,14 @@ export default function AdminLayout({
           <div className="p-4 border-b border-gray-200">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-[#C70000] rounded-full flex items-center justify-center">
-                <span className="text-white font-semibold">{user?.name?.charAt(0) || "A"}</span>
+                <span className="text-white font-semibold">
+                  {user?.name?.charAt(0) || "A"}
+                </span>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-900 truncate">{user?.name || "Admin User"}</p>
+                <p className="text-sm font-medium text-gray-900 truncate">
+                  {user?.name || "Admin User"}
+                </p>
                 <p className="text-xs text-gray-500">Administrator</p>
               </div>
             </div>
@@ -517,7 +602,9 @@ export default function AdminLayout({
         )}
 
         {/* Navigation Menu */}
-        <nav className="flex-1 p-4 space-y-2 overflow-y-auto">{menuItems.map((item) => renderMenuItem(item))}</nav>
+        <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+          {menuItems.map((item) => renderMenuItem(item))}
+        </nav>
 
         {/* Logout Button */}
         <div className="p-4 border-t border-gray-200">

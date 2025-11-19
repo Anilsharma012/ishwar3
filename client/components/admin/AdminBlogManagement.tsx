@@ -153,7 +153,7 @@ export default function AdminBlogManagement() {
             >
               {status.replace("_", " ").toUpperCase()}
             </button>
-          )
+          ),
         )}
       </div>
 
@@ -250,7 +250,7 @@ export default function AdminBlogManagement() {
                 >
                   {p}
                 </button>
-              )
+              ),
             )}
           </div>
           <Button

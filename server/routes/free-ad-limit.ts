@@ -78,7 +78,7 @@ export const updateSettings: RequestHandler = async (req, res) => {
           updatedAt: new Date(),
         },
       },
-      { upsert: true }
+      { upsert: true },
     );
 
     res.json({
@@ -137,10 +137,7 @@ export const checkUserFreeAdLimit: RequestHandler = async (req, res) => {
       packageId: { $exists: false },
     });
 
-    const remaining = Math.max(
-      0,
-      settings.maxFreeAdsPerMonth - freePostsCount
-    );
+    const remaining = Math.max(0, settings.maxFreeAdsPerMonth - freePostsCount);
     const canPostFree = remaining > 0;
 
     res.json({
@@ -152,7 +149,7 @@ export const checkUserFreeAdLimit: RequestHandler = async (req, res) => {
         used: freePostsCount,
         periodDays: settings.numberOfDays,
         nextResetDate: new Date(
-          startDate.getTime() + settings.numberOfDays * 24 * 60 * 60 * 1000
+          startDate.getTime() + settings.numberOfDays * 24 * 60 * 60 * 1000,
         ),
         systemActive: true,
       },

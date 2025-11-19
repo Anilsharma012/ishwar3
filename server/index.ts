@@ -1982,8 +1982,18 @@ export function createServer() {
   );
 
   // Free Ad Limit routes
-  app.get("/api/admin/settings/free-ad-limit", authenticateToken, requireAdmin, getFreeAdSettings);
-  app.put("/api/admin/settings/free-ad-limit", authenticateToken, requireAdmin, updateFreeAdSettings);
+  app.get(
+    "/api/admin/settings/free-ad-limit",
+    authenticateToken,
+    requireAdmin,
+    getFreeAdSettings,
+  );
+  app.put(
+    "/api/admin/settings/free-ad-limit",
+    authenticateToken,
+    requireAdmin,
+    updateFreeAdSettings,
+  );
   app.get("/api/user/free-ad-limit", authenticateToken, checkUserFreeAdLimit);
   app.post("/api/user/record-free-ad", authenticateToken, recordFreeAdPost);
 

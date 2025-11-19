@@ -46,13 +46,12 @@ export default function FreeAdLimitStatus() {
         <div className="flex items-start gap-3">
           <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
           <div className="flex-1">
-            <h3 className="font-semibold text-green-900">
-              Free Ads Available
-            </h3>
+            <h3 className="font-semibold text-green-900">Free Ads Available</h3>
             <p className="text-sm text-green-800 mt-1">
               You have <strong>{limitData.remaining}</strong> free ad
               {limitData.remaining !== 1 ? "s" : ""} remaining out of{" "}
-              <strong>{limitData.limit}</strong> per {limitData.periodDays} days.
+              <strong>{limitData.limit}</strong> per {limitData.periodDays}{" "}
+              days.
             </p>
           </div>
         </div>
@@ -65,9 +64,7 @@ export default function FreeAdLimitStatus() {
       <div className="flex items-start gap-3">
         <Lock className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
         <div className="flex-1">
-          <h3 className="font-semibold text-red-900">
-            Free Ad Limit Reached
-          </h3>
+          <h3 className="font-semibold text-red-900">Free Ad Limit Reached</h3>
           <p className="text-sm text-red-800 mt-1">
             You have used all <strong>{limitData.limit}</strong> free ads for
             this {limitData.periodDays}-day period. To post more properties,

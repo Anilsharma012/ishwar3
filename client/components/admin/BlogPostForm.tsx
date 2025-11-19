@@ -45,20 +45,20 @@ export default function BlogPostForm({
         title: "",
         description: "",
       },
-    }
+    },
   );
   const [newTag, setNewTag] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>(
-    post?.featuredImage || ""
+    post?.featuredImage || "",
   );
 
   const handleInputChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value, type } = e.target;
     if (type === "checkbox") {
@@ -135,7 +135,7 @@ export default function BlogPostForm({
         method: "POST",
         body: formDataUpload,
         headers: {
-          "Authorization": `Bearer ${localStorage.getItem("authToken") || ""}`,
+          Authorization: `Bearer ${localStorage.getItem("authToken") || ""}`,
         },
       });
 
@@ -212,9 +212,7 @@ export default function BlogPostForm({
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-semibold mb-2">
-              Title *
-            </label>
+            <label className="block text-sm font-semibold mb-2">Title *</label>
             <input
               type="text"
               name="title"
@@ -227,9 +225,7 @@ export default function BlogPostForm({
           </div>
 
           <div>
-            <label className="block text-sm font-semibold mb-2">
-              Slug *
-            </label>
+            <label className="block text-sm font-semibold mb-2">Slug *</label>
             <input
               type="text"
               name="slug"
@@ -243,9 +239,7 @@ export default function BlogPostForm({
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2">
-            Excerpt *
-          </label>
+          <label className="block text-sm font-semibold mb-2">Excerpt *</label>
           <textarea
             name="excerpt"
             value={formData.excerpt}
@@ -258,9 +252,7 @@ export default function BlogPostForm({
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2">
-            Content *
-          </label>
+          <label className="block text-sm font-semibold mb-2">Content *</label>
           <textarea
             name="content"
             value={formData.content}
@@ -292,9 +284,7 @@ export default function BlogPostForm({
           </div>
 
           <div>
-            <label className="block text-sm font-semibold mb-2">
-              Status
-            </label>
+            <label className="block text-sm font-semibold mb-2">Status</label>
             <select
               name="status"
               value={formData.status}
@@ -439,11 +429,7 @@ export default function BlogPostForm({
         </div>
 
         <div className="flex gap-3">
-          <Button
-            type="submit"
-            disabled={loading}
-            className="gap-2"
-          >
+          <Button type="submit" disabled={loading} className="gap-2">
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />

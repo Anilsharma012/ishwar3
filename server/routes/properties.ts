@@ -10,7 +10,7 @@ import fs from "fs";
 import {
   sendPropertyConfirmationEmail,
   sendPropertyApprovalEmail,
-  sendEmail
+  sendEmail,
 } from "../utils/mailer";
 
 /* =========================================================================
@@ -497,8 +497,7 @@ export const createProperty: RequestHandler = async (req, res) => {
 
     if (freeAdSettings.isActive && !propertyData.packageId) {
       const periodStart = new Date(
-        Date.now() -
-          freeAdSettings.numberOfDays * 24 * 60 * 60 * 1000,
+        Date.now() - freeAdSettings.numberOfDays * 24 * 60 * 60 * 1000,
       );
       const userIdStr = String(userId);
       const freePostsCount = await db.collection("properties").countDocuments({
@@ -627,10 +626,15 @@ export const createProperty: RequestHandler = async (req, res) => {
           adminEmail,
           `New Property Submitted: ${propertyData.title}`,
           adminEmailHTML,
-          textSummary
+          textSummary,
         );
 
-        console.log("📧 Admin notified for new property:", propertyId, "→", adminEmail);
+        console.log(
+          "📧 Admin notified for new property:",
+          propertyId,
+          "→",
+          adminEmail,
+        );
       } catch (err) {
         console.warn(
           "Admin notification email (new property) failed:",
@@ -653,7 +657,6 @@ export const createProperty: RequestHandler = async (req, res) => {
       .json({ success: false, error: "Failed to create property" });
   }
 };
-
 
 /* =========================================================================
    PUBLIC: Featured
@@ -857,7 +860,10 @@ export const updatePropertyApproval: RequestHandler = async (req, res) => {
     const db = getDatabase();
 
     // accept both :propertyId and :id (safe for your existing routes)
-    const { propertyId, id } = req.params as { propertyId?: string; id?: string };
+    const { propertyId, id } = req.params as {
+      propertyId?: string;
+      id?: string;
+    };
     const paramId = (propertyId || id || "").trim();
 
     const { approvalStatus, adminComments, rejectionReason } = req.body as {
@@ -934,14 +940,14 @@ export const updatePropertyApproval: RequestHandler = async (req, res) => {
 
       if (owner?.email) {
         await sendPropertyApprovalEmail(
-          owner.email,                              // to
-          owner.name || "User",                     // name
-          property.title || "Your Property",        // property title
-          String(property._id),                     // property id
-          approvalStatus === "approved",            // isApproved boolean
+          owner.email, // to
+          owner.name || "User", // name
+          property.title || "Your Property", // property title
+          String(property._id), // property id
+          approvalStatus === "approved", // isApproved boolean
           approvalStatus === "rejected"
-            ? (rejectionReason || updateData.rejectionReason || undefined)
-            : undefined
+            ? rejectionReason || updateData.rejectionReason || undefined
+            : undefined,
         );
       }
     } catch (e) {

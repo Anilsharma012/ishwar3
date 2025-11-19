@@ -31,7 +31,7 @@ export default function Blogs() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState<string>(
-    searchParams.get("category") || "all"
+    searchParams.get("category") || "all",
   );
   const [categories, setCategories] = useState<string[]>([]);
 
@@ -59,10 +59,12 @@ export default function Blogs() {
 
         // Extract categories from first load
         if (page === 1 && selectedCategory === "all") {
-          const cats = data.data.posts
-            ?.map((p: BlogPost) => p.category)
-            .filter((c: string, i: number, arr: string[]) => arr.indexOf(c) === i) ||
-            [];
+          const cats =
+            data.data.posts
+              ?.map((p: BlogPost) => p.category)
+              .filter(
+                (c: string, i: number, arr: string[]) => arr.indexOf(c) === i,
+              ) || [];
           if (cats.length > 0) {
             setCategories(cats);
           }
@@ -247,7 +249,7 @@ export default function Blogs() {
                         >
                           {p}
                         </button>
-                      )
+                      ),
                     )}
                   </div>
                   <button
