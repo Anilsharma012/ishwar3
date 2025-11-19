@@ -366,6 +366,14 @@ import {
   deleteSellerBlogPost,
 } from "./routes/blog";
 
+// Free Ad Limit routes
+import {
+  getSettings as getFreeAdSettings,
+  updateSettings as updateFreeAdSettings,
+  checkUserFreeAdLimit,
+  recordFreeAdPost,
+} from "./routes/free-ad-limit";
+
 // Reports routes
 import {
   getAllReportReasons,
