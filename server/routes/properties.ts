@@ -478,17 +478,27 @@ export const createProperty: RequestHandler = async (req, res) => {
       packageId: propertyData.packageId || null,
     });
 
-    // Free post limit enforcement
-    const FREE_POST_LIMIT = process.env.FREE_POST_LIMIT
-      ? Number(process.env.FREE_POST_LIMIT)
-      : 5;
-    const FREE_POST_PERIOD_DAYS = process.env.FREE_POST_PERIOD_DAYS
-      ? Number(process.env.FREE_POST_PERIOD_DAYS)
-      : 30;
+    // Free post limit enforcement - get settings from database
+    let freeAdSettings: any = await db
+      .collection("free_ad_settings")
+      .findOne({ _id: "default" });
 
-    if (!propertyData.packageId) {
+    if (!freeAdSettings) {
+      freeAdSettings = {
+        maxFreeAdsPerMonth: process.env.FREE_POST_LIMIT
+          ? Number(process.env.FREE_POST_LIMIT)
+          : 5,
+        numberOfDays: process.env.FREE_POST_PERIOD_DAYS
+          ? Number(process.env.FREE_POST_PERIOD_DAYS)
+          : 30,
+        isActive: true,
+      };
+    }
+
+    if (freeAdSettings.isActive && !propertyData.packageId) {
       const periodStart = new Date(
-        Date.now() - FREE_POST_PERIOD_DAYS * 24 * 60 * 60 * 1000,
+        Date.now() -
+          freeAdSettings.numberOfDays * 24 * 60 * 60 * 1000,
       );
       const userIdStr = String(userId);
       const freePostsCount = await db.collection("properties").countDocuments({
@@ -501,10 +511,16 @@ export const createProperty: RequestHandler = async (req, res) => {
         ],
       });
 
-      if (freePostsCount >= FREE_POST_LIMIT) {
+      if (freePostsCount >= freeAdSettings.maxFreeAdsPerMonth) {
         return res.status(403).json({
           success: false,
-          error: `Free listing limit reached: ${FREE_POST_LIMIT} free posts allowed per ${FREE_POST_PERIOD_DAYS} days.`,
+          error: `Free listing limit reached: You can post ${freeAdSettings.maxFreeAdsPerMonth} free ads every ${freeAdSettings.numberOfDays} days. Please upgrade to a paid package to post more.`,
+          limitReached: true,
+          freeAdLimit: {
+            max: freeAdSettings.maxFreeAdsPerMonth,
+            days: freeAdSettings.numberOfDays,
+            used: freePostsCount,
+          },
         });
       }
     }
