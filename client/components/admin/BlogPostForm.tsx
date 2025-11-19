@@ -131,16 +131,20 @@ export default function BlogPostForm({
     formDataUpload.append("file", imageFile);
 
     try {
-      const response = await fetch("/api/upload/image", {
+      const response = await fetch("/api/admin/blog/upload-image", {
         method: "POST",
         body: formDataUpload,
+        headers: {
+          "Authorization": `Bearer ${localStorage.getItem("authToken") || ""}`,
+        },
       });
 
       if (!response.ok) throw new Error("Image upload failed");
       const data = await response.json();
-      return data.url || null;
+      return data.data?.url || null;
     } catch (err) {
       console.error("Image upload error:", err);
+      // If image upload fails, continue without the image
       return null;
     }
   };
@@ -167,15 +171,13 @@ export default function BlogPostForm({
         featuredImage: imageUrl,
       };
 
-      const method = post ? "PUT" : "POST";
       const url = post ? `/admin/blog/${post._id}` : "/admin/blog";
 
-      const response = await api(url, {
-        method,
-        body: JSON.stringify(submitData),
-      });
+      const response = post
+        ? await api.put(url, submitData)
+        : await api.post(url, submitData);
 
-      if (response.ok) {
+      if (response.success) {
         onClose();
       } else {
         setError(response.error || "Failed to save blog post");
